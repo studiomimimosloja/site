@@ -1,4 +1,33 @@
 {
+  "kit-aniversario": {
+    "nome": "Kit Aniversário",
+    "ids": [
+      74
+    ],
+    "hash": "87fa12470f5e",
+    "lastmod": "2026-11-14",
+    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1794689861932_z68t.webp"
+  },
+  "caixa-maleta": {
+    "nome": "Caixa Maleta",
+    "ids": [
+      68,
+      69,
+      70
+    ],
+    "hash": "3233bd207f7e",
+    "lastmod": "2026-11-14",
+    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1794683949772_nzjr.webp"
+  },
+  "caixa-bis-duplo": {
+    "nome": "Caixa Bis duplo",
+    "ids": [
+      67
+    ],
+    "hash": "050b8a91ddf0",
+    "lastmod": "2026-11-14",
+    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1794423454811_xoks.webp"
+  },
   "tigela-gingerbread": {
     "nome": "Tigela - Gingerbread",
     "ids": [
@@ -260,6 +289,17 @@
     "hash": "a8fbf69ade63",
     "lastmod": "2026-11-08",
     "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/otm_1792588609018_gmvg.webp"
+  },
+  "caixa-canudo": {
+    "nome": "Caixa Canudo",
+    "ids": [
+      71,
+      72,
+      73
+    ],
+    "hash": "ac61a9a16a1b",
+    "lastmod": "2026-11-14",
+    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1794684617018_9dzn.webp"
   },
   "caixa-acrilica-5x5": {
     "nome": "Caixa acrílica 5x5",
