@@ -253,7 +253,7 @@ function paginaHtml(g, relacionados, badges) {
   <meta name="description" content="${esc(desc)}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${url}">
-  <meta name="theme-color" content="#2ECFC4">
+  <meta name="theme-color" content="#571B44">
 
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="Studio MiMimos">
@@ -270,11 +270,12 @@ function paginaHtml(g, relacionados, badges) {
   <meta name="twitter:description" content="${esc(desc)}">
   <meta name="twitter:image" content="${ogImg}">
 
-  <link rel="icon" type="image/png" href="/assets/img/img-1.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/img-1.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/marca/favicon-192.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Nunito+Sans:wght@300;400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/variations.css?v=${VERSAO}">
   <link rel="stylesheet" href="/assets/css/produto.css?v=${VERSAO}">
@@ -291,15 +292,11 @@ ${jsonSeguro(trilhaLd)}
 
 <header class="pp-header">
   <a href="/" class="logo-wrap" aria-label="Studio MiMimos — página inicial">
-    <img src="/assets/img/logo-2.png" alt="" width="95" height="120" class="pp-logo">
-    <span class="logo-lock">
-      <span class="logo-name">Studio <span>MiMimos</span></span>
-      <span class="logo-tagline">feitos pra você</span>
-    </span>
+    <img src="/assets/img/marca/logo-horizontal.png" alt="Studio MiMimos" width="481" height="160" class="pp-logo">
   </a>
   <nav class="pp-nav" aria-label="Menu">
     <a href="/#catalogo">Catálogo</a>
-    <a href="https://wa.me/${WPP}?text=${encodeURIComponent('Olá! Vi o site do Studio MiMimos e gostaria de fazer um orçamento. 😊')}" class="nav-wpp" target="_blank" rel="noopener noreferrer" data-origem="menu">${WPP_SVG} WhatsApp</a>
+    <a href="https://wa.me/${WPP}?text=${encodeURIComponent('Olá! Vi o site do Studio MiMimos e gostaria de fazer um orçamento. 😊')}" class="nav-wpp" target="_blank" rel="noopener noreferrer" data-origem="menu" aria-label="Fale com a gente pelo WhatsApp">${WPP_SVG} Fale com a gente</a>
   </nav>
 </header>
 
@@ -436,9 +433,10 @@ async function main() {
     const fonteOg = fotos(g.variantes[0])[0] || null;
     const ogArq = join(dir, 'og.jpg');
     g.og = false;
-    if (fonteOg && ffmpeg) {
-      if (estado[g.slug]?.ogFonte === fonteOg && existsSync(ogArq)) g.og = true;
-      else g.og = gerarOg(fonteOg, ogArq);
+    if (fonteOg && estado[g.slug]?.ogFonte === fonteOg && existsSync(ogArq)) {
+      g.og = true; // foto principal não mudou: a imagem já existe
+    } else if (fonteOg && ffmpeg) {
+      g.og = gerarOg(fonteOg, ogArq);
       if (!g.og) console.warn(`! Não consegui gerar a imagem de ${g.nome}`);
     }
 

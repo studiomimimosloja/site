@@ -14,7 +14,12 @@ function closeMobileNav() {
   menuOpen = false;
   mobileNav.classList.remove('open');
   menuToggle.setAttribute('aria-expanded','false');
+  menuToggle.setAttribute('aria-label','Abrir menu');
 }
+// Tecla Esc fecha o menu e devolve o foco ao botão
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && menuOpen) { closeMobileNav(); menuToggle.focus(); }
+});
 mobileNav.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeMobileNav); });
 
 // Ano no rodapé
@@ -25,6 +30,7 @@ menuToggle.addEventListener('click', function() {
   menuOpen = !menuOpen;
   mobileNav.classList.toggle('open', menuOpen);
   menuToggle.setAttribute('aria-expanded', String(menuOpen));
+  menuToggle.setAttribute('aria-label', menuOpen ? 'Fechar menu' : 'Abrir menu');
 });
 
 document.addEventListener('click', function(e) {
@@ -116,10 +122,10 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
 
     // Fallback para badges antigos caso a tabela não exista ainda
     var BADGE_FALLBACK = {
-      "Novo": { cor_fundo: "#fff8ee", cor_texto: "#92400e" },
-      "Personalizável": { cor_fundo: "#f3effe", cor_texto: "#6b21a8" },
-      "Mais pedido": { cor_fundo: "#fef2f2", cor_texto: "#dc2626" },
-      "Sob consulta": { cor_fundo: "#f5f5f2", cor_texto: "#4b5563" }
+      "Novo": { cor_fundo: "#D4829B", cor_texto: "#571B44" },
+      "Personalizável": { cor_fundo: "#F6E8EE", cor_texto: "#571B44" },
+      "Mais pedido": { cor_fundo: "#571B44", cor_texto: "#FFFFFF" },
+      "Sob consulta": { cor_fundo: "#F5EEF1", cor_texto: "#6E5866" }
     };
 
 
@@ -841,7 +847,8 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
     }
 
     // Cor de cada categoria (na ordem do admin; repete depois da 5ª)
-    var CORES_CAT = ['teal', 'purple', 'amber', 'rose', 'blue'];
+    // Rebranding: todas as categorias em ameixa (antes cada uma tinha uma cor)
+    var CORES_CAT = ['teal'];
 
     // Monta abas + seções + cards do topo + rodapé a partir da tabela "categorias".
     // rows = null quando o Supabase falha -> usa CAT_RESERVA.
@@ -890,6 +897,9 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
         tab.setAttribute('aria-controls', secId);
         var cor = CORES_CAT[i % CORES_CAT.length];
         tab.style.setProperty('--tab-c', 'var(--' + cor + ')');
+        // Texto sobre a cor da categoria: ameixa quando o fundo é rosa (contraste), branco nos demais
+        var corTexto = (cor === 'amber' || cor === 'rose') ? 'var(--brand-primary)' : '#fff';
+        tab.style.setProperty('--tab-on', corTexto);
         tab.addEventListener('click', function() {
           showCat(secId, tab);
           if (window.track) track('filter_category', { categoria: c.nome });
@@ -901,6 +911,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
         sec.style.setProperty('--accent', 'var(--' + cor + ')');
         sec.style.setProperty('--accent-l', 'var(--' + cor + '-l)');
         sec.style.setProperty('--accent-d', 'var(--' + cor + '-d)');
+        sec.style.setProperty('--accent-on', corTexto);
         if (secs) secs.appendChild(sec);
 
         if (cards) {
@@ -1190,7 +1201,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
       if (!data || !data.length) {
         var emptyMsg = document.createElement('div');
         emptyMsg.textContent = 'Depoimentos em breve.';
-        emptyMsg.style.cssText = 'text-align:center;padding:40px;color:#999;font-size:.9rem;grid-column:1/-1';
+        emptyMsg.style.cssText = 'text-align:center;padding:40px;color:var(--mid);font-size:.9rem;grid-column:1/-1';
         grid.appendChild(emptyMsg);
         return;
       }

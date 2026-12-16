@@ -1,8 +1,6 @@
 /* ══ PÁGINA DE PRODUTO (/produto/...) ══════════════════ */
 .pp-body{
-  background-color:var(--bg);
-  background-image:radial-gradient(circle, rgba(139,107,177,.06) 1.1px, transparent 1.1px);
-  background-size:28px 28px;
+  background-color:var(--brand-surface);
 }
 .pp-body [hidden]{ display:none !important; }
 
@@ -11,12 +9,12 @@
   position:sticky; top:0; z-index:200;
   display:flex; align-items:center; justify-content:space-between; gap:16px;
   height:72px; padding:0 5vw;
-  background:rgba(250,250,248,.92); backdrop-filter:blur(16px);
+  background:rgba(250,247,245,.92); backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line);
 }
-.pp-logo{ height:48px; width:auto; }
+.pp-logo{ display:block; height:44px; width:auto; }
 .pp-nav{ display:flex; align-items:center; gap:8px; }
-.pp-nav > a:not(.nav-wpp){ font-size:.88rem; color:var(--mid); padding:6px 12px; border-radius:8px; }
+.pp-nav > a:not(.nav-wpp){ font-size:.9rem; font-weight:500; color:var(--brand-primary); padding:6px 12px; border-radius:8px; }
 .pp-nav > a:not(.nav-wpp):hover{ color:var(--dark); background:var(--bg2); }
 
 .produto-pagina{ max-width:1140px; margin:0 auto; padding:24px 5vw 64px; }
@@ -45,7 +43,7 @@
 
 /* Informações */
 .pp-col-info h1{
-  font-family:var(--serif); font-weight:600; font-size:clamp(1.8rem,3.6vw,2.6rem);
+  font-family:var(--font-heading); font-weight:800; font-size:clamp(1.8rem,3.6vw,2.6rem); color:var(--brand-primary);
   line-height:1.12; letter-spacing:-.02em; margin:10px 0 18px;
 }
 .pp-seletor{ margin:0 0 18px; }
@@ -55,12 +53,12 @@
 .pp-min{ margin-bottom:6px; }
 .pp-faixas{ display:flex; flex-direction:column; gap:4px; max-width:320px; font-size:.95rem; }
 .pp-faixas div{ display:flex; justify-content:space-between; gap:12px; }
-.pp-faixas span{ color:var(--soft); font-family:var(--sans); }
+.pp-faixas span{ color:var(--mid); font-family:var(--font-body); }
 .pp-col-info .pp-desc{ max-height:none; min-height:0; overflow:visible; font-size:.98rem; line-height:1.65; margin-bottom:24px; }
 .pp-col-info .pp-desc::after{ display:none; }
 .pp-acoes{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
 .pp-acoes .btn{ padding:15px 26px; font-size:.95rem; }
-.pp-add{ padding:14px 22px; font-size:.9rem; border-radius:100px; }
+.pp-add{ padding:14px 22px; font-size:.9rem; border-radius:12px; }
 .pp-garantias{ margin:28px 0 18px; padding:18px 20px; border-radius:var(--r-sm); background:#fff; border:1px solid var(--line); display:grid; gap:8px; }
 .pp-garantias li{ font-size:.9rem; color:var(--mid); padding-left:22px; position:relative; }
 .pp-garantias li::before{ content:"✓"; position:absolute; left:0; color:var(--teal-d); font-weight:700; }
@@ -68,30 +66,30 @@
 
 /* Veja também */
 .pp-relacionados{ margin-top:64px; }
-.pp-relacionados h2{ font-family:var(--serif); font-weight:600; font-size:1.6rem; margin-bottom:20px; }
+.pp-relacionados h2{ font-family:var(--font-heading); font-weight:800; font-size:1.6rem; margin-bottom:20px; }
 .pp-rel-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
 .pp-rel{ display:block; background:#fff; border-radius:var(--r); overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); transition:transform .2s var(--ease), box-shadow .2s var(--ease); }
-.pp-rel:hover{ transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+.pp-rel:hover{ transform:translateY(-3px); box-shadow:var(--shadow-lg); border-color:var(--brand-secondary); }
 .pp-rel img, .pp-rel .pp-sem-foto{ width:100%; aspect-ratio:1; height:auto; object-fit:cover; }
-.pp-rel span{ display:block; padding:12px 14px 14px; font-weight:600; font-size:.92rem; color:var(--dark); }
+.pp-rel span{ display:block; padding:12px 14px 14px; font-family:var(--font-heading); font-weight:700; font-size:.92rem; color:var(--dark); }
 
 /* Rodapé simples */
-.pp-footer{ background:#111122; color:rgba(255,255,255,.55); padding:32px 5vw; text-align:center; font-size:.85rem; display:grid; gap:8px; }
-.pp-footer a, .pp-footer strong{ color:rgba(255,255,255,.85); }
+.pp-footer{ background:var(--brand-primary); color:rgba(255,255,255,.8); padding:32px 5vw; text-align:center; font-size:.85rem; display:grid; gap:8px; }
+.pp-footer a, .pp-footer strong{ color:#fff; }
 .pp-footer a:hover{ color:#fff; }
 
 /* Botão flutuante da cesta (igual ao da página inicial) */
 .pp-body .wl-float{
   position:fixed; right:22px; bottom:22px; left:auto; z-index:900;
   display:inline-flex; align-items:center; gap:9px; width:auto;
-  background:#2ECFC4; color:#0d2b29; border:none;
+  background:#571B44; color:#FFFFFF; border:none;
   padding:14px 20px; border-radius:999px; cursor:pointer;
   font-weight:700; font-size:.95rem; white-space:nowrap;
-  box-shadow:0 8px 24px rgba(46,207,196,.45);
+  box-shadow:0 0 0 2px #fff, 0 8px 24px rgba(87,27,68,.28);
 }
 .pp-body .wl-float svg{ width:18px; height:18px; flex-shrink:0; }
 .pp-body .wl-float-label{ display:inline-flex; align-items:center; gap:8px; }
-.pp-body .wl-float-count{ background:#1a1a2e; color:#fff; min-width:22px; height:22px; padding:0 6px; border-radius:999px; align-items:center; justify-content:center; font-size:.8rem; }
+.pp-body .wl-float-count{ background:#571B44; color:#fff; min-width:22px; height:22px; padding:0 6px; border-radius:999px; align-items:center; justify-content:center; font-size:.8rem; }
 .pp-body .wl-send svg{ width:16px; height:16px; }
 
 @media (max-width:900px){
@@ -100,6 +98,7 @@
 }
 @media (max-width:560px){
   .pp-header{ height:64px; padding:0 16px; }
+  .pp-logo{ height:38px; }
   .pp-nav > a:not(.nav-wpp){ display:none; }
   .produto-pagina{ padding:18px 16px 96px; }
   .pp-acoes .btn, .pp-add{ width:100%; justify-content:center; }
