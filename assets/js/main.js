@@ -357,17 +357,25 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
       return photos;
     }
 
+    // ── Helper: versão menor da foto (assets/img/cards, criada pelo gerador). Sem ela, usa a original ──
+    function porFoto(img, url) {
+      var nome = String(url).split('?')[0].split('/').pop();
+      if ((PAGINAS._fotos || []).indexOf(nome) < 0) { img.src = url; return; }
+      img.onerror = function() { img.onerror = null; img.src = url; };
+      img.src = 'assets/img/cards/' + nome;
+    }
+
     // ── Helper: foto de um slide. Só a primeira baixa com o card; as outras, quando o cliente for vê-las ──
     function fotoSlide(src, alt, primeira) {
       var img = el('img', {alt: alt, decoding:'async', width:'1200', height:'1200'});
-      if (primeira) { img.setAttribute('loading', 'lazy'); img.src = src; }
+      if (primeira) { img.setAttribute('loading', 'lazy'); porFoto(img, src); }
       else img.setAttribute('data-src', src);
       return img;
     }
     function baixarFoto(track, idx) {
       var n = track.children.length;
       var img = track.children[(idx + n) % n].querySelector('img[data-src]');
-      if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+      if (img) { porFoto(img, img.getAttribute('data-src')); img.removeAttribute('data-src'); }
     }
 
     // ── Helper: criar carrossel ou imagem simples ──
@@ -380,7 +388,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
       }
 
       if (photos.length === 1) {
-        var single = el('img', {src: photos[0], alt: altText || '', loading:'lazy', decoding:'async', width:'1200', height:'1200'});
+        var single = fotoSlide(photos[0], altText || '', true);
         single.addEventListener('click', function(){ lightboxOpen(photos, 0, altText, catName); });
         imgDiv.appendChild(single);
         return { imgDiv: imgDiv, goTo: null };
@@ -1088,7 +1096,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
         slide.className = 'hero-carousel-slide' + (i === 0 ? ' active' : '');
         var img = document.createElement('img');
         // Só as 2 primeiras fotos carregam na abertura; as outras, quando chega a vez delas
-        if (i < 2) { img.src = item.foto; } else { img.setAttribute('data-src', item.foto); }
+        if (i < 2) { porFoto(img, item.foto); } else { img.setAttribute('data-src', item.foto); }
         if (i === 0) { img.setAttribute('fetchpriority', 'high'); } else { img.loading = 'lazy'; }
         img.decoding = 'async';
         img.width = 1200; img.height = 1200;
@@ -1117,7 +1125,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
 
       function carregarSlide(n) {
         var im = slides[(n + slides.length) % slides.length].querySelector('img[data-src]');
-        if (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }
+        if (im) { porFoto(im, im.getAttribute('data-src')); im.removeAttribute('data-src'); }
       }
       function goToSlide(idx) {
         slides[current].classList.remove('active');

@@ -2,7 +2,8 @@
 // Lê os produtos ativos do painel (Supabase) e gera:
 //   produto/<endereco>/index.html   uma página por produto (variações juntas)
 //   produto/<endereco>/og.jpg       foto para o link no WhatsApp (precisa do ffmpeg)
-//   produto/paginas.json            id do produto -> endereço (usado pela home)
+//   produto/paginas.json            id do produto -> endereço, e a lista de fotos menores (usado pela home)
+//   assets/img/cards/               fotos menores para os cards do catálogo (precisa do ffmpeg)
 //   sitemap.xml                     home + todas as páginas de produto
 //   index.html                      atualiza o bloco FAQPage (dados estruturados)
 //   scripts/estado-paginas.json     controle interno (data de atualização de cada página)
@@ -11,7 +12,7 @@
 // Só usa a chave pública (anon) do Supabase, a mesma que já está no main.js.
 // Nada é publicado: confira na prévia e faça o commit/push depois.
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -51,6 +52,31 @@ const lista = v => { if (typeof v === 'string') { try { v = JSON.parse(v); } cat
 const faixas = p => { let f = p.precos_faixa; if (typeof f === 'string') { try { f = JSON.parse(f); } catch { f = null; } } return f; };
 const numero = t => { const n = parseFloat(String(t).replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return isNaN(n) ? null : n; };
 const fotos = p => [p.foto_url, ...lista(p.fotos_extras)].filter(Boolean);
+
+// ── fotos menores dos cards ────────────────────────────────
+// Mesmo nome da foto do painel (cada envio ganha um nome novo). Sem versão menor, o site usa a original.
+const DIR_CARDS = join(RAIZ, 'assets/img/cards');
+const nomeFoto = url => (String(url).split('?')[0].match(/\/([\w.-]+\.webp)$/i) || [])[1] || null;
+const cardsProntos = new Set();
+const fotoCard = url => cardsProntos.has(nomeFoto(url)) ? `/assets/img/cards/${nomeFoto(url)}` : url;
+function gerarCards(urls, ffmpeg) {
+  mkdirSync(DIR_CARDS, { recursive: true });
+  const usados = new Set();
+  for (const url of new Set(urls)) {
+    const nome = nomeFoto(url);
+    if (!nome) continue;
+    usados.add(nome);
+    const destino = join(DIR_CARDS, nome);
+    if (!existsSync(destino) && ffmpeg) {
+      const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', url, '-vf', "scale='min(800,iw)':-2:flags=lanczos",
+        '-c:v', 'libwebp', '-quality', '80', '-compression_level', '6', '-map_metadata', '-1', destino], { encoding: 'utf8' });
+      if (r.status !== 0) { rmSync(destino, { force: true }); console.warn(`! Não consegui reduzir a foto ${nome}`); }
+    }
+    if (existsSync(destino) && statSync(destino).size > 0) cardsProntos.add(nome);
+  }
+  // Fotos que saíram do site (a pasta só tem arquivos criados aqui)
+  if (ffmpeg) for (const f of readdirSync(DIR_CARDS)) if (!usados.has(f)) rmSync(join(DIR_CARDS, f));
+}
 
 function textoPuro(desc) {
   return String(desc || '').replace(/\r/g, '').split('\n')
@@ -234,7 +260,7 @@ function paginaHtml(g, relacionados, badges) {
       ${relacionados.map(r => {
         const f = fotos(r.variantes[0])[0];
         return `<a class="pp-rel" href="/produto/${r.slug}/">
-        ${f ? `<img src="${esc(f)}" alt="${esc(r.nome)}" width="1200" height="1200" loading="lazy" decoding="async">` : '<div class="pp-sem-foto"><span>foto em breve</span></div>'}
+        ${f ? `<img src="${esc(fotoCard(f))}" alt="${esc(r.nome)}" width="1200" height="1200" loading="lazy" decoding="async">` : '<div class="pp-sem-foto"><span>foto em breve</span></div>'}
         <span>${esc(r.nome)}</span>
       </a>`;
       }).join('\n      ')}
@@ -427,6 +453,8 @@ async function main() {
   const ffmpeg = temFfmpeg();
   if (!ffmpeg) console.warn('! ffmpeg não encontrado: os links no WhatsApp vão usar a imagem geral do site.');
 
+  gerarCards(grupos.flatMap(g => g.variantes.flatMap(fotos)), ffmpeg);
+
   const dirProdutos = join(RAIZ, 'produto');
   mkdirSync(dirProdutos, { recursive: true });
   const paginas = {};
@@ -479,7 +507,7 @@ async function main() {
     if (d.isDirectory() && !novoEstado[d.name] && !estado[d.name]) console.warn(`! Pasta desconhecida em produto/: ${d.name} (não mexi)`);
   }
 
-  writeFileSync(join(dirProdutos, 'paginas.json'), JSON.stringify(paginas, null, 2) + '\n');
+  writeFileSync(join(dirProdutos, 'paginas.json'), JSON.stringify({ ...paginas, _fotos: [...cardsProntos].sort() }, null, 2) + '\n');
   writeFileSync(caminhoEstado, JSON.stringify(novoEstado, null, 2) + '\n');
 
   // Sitemap: home + páginas de produto
@@ -492,6 +520,7 @@ async function main() {
   atualizarFaqHome();
 
   console.log(`✓ ${grupos.length} páginas de produto (${criadas} novas, ${alteradas} alteradas, ${removidas} removidas)`);
+  console.log(`✓ ${cardsProntos.size} fotos menores para os cards`);
   console.log(`✓ sitemap.xml com ${urls.length} endereços`);
   console.log('Confira na prévia e, se estiver tudo certo, faça o commit e publique.');
 }
