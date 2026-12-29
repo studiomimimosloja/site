@@ -203,9 +203,10 @@ tr:hover td{background:var(--bg)}
     <button class="ni act" onclick="showP('prod',this)">📦 Produtos</button>
     <button class="ni" onclick="showP('cats',this)">📂 Categorias</button>
     <button class="ni" onclick="showP('deps',this)">⭐ Depoimentos</button>
-    <button class="ni" onclick="showP('gal',this)">🖼️ Galeria</button>
-    <button class="ni" onclick="showP('faqs',this)">❓ FAQ</button>
-    <button class="ni" onclick="showP('banners',this)">🎯 Banners</button>
+    <!-- Galeria, FAQ e Banners escondidas a pedido do Math (29/12/2026): o site não mostra o que é cadastrado nelas. Para voltar, tire o display:none. -->
+    <button class="ni" style="display:none" onclick="showP('gal',this)">🖼️ Galeria</button>
+    <button class="ni" style="display:none" onclick="showP('faqs',this)">❓ FAQ</button>
+    <button class="ni" style="display:none" onclick="showP('banners',this)">🎯 Banners</button>
     <button class="ni" onclick="showP('badges',this)">🏷️ Badges</button>
     <button class="ni" onclick="showP('cal',this)">📅 Calendário</button>
     <button class="ni" onclick="showP('orc',this)">🧾 Orçamentos</button>
