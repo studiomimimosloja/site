@@ -357,6 +357,19 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
       return photos;
     }
 
+    // ── Helper: foto de um slide. Só a primeira baixa com o card; as outras, quando o cliente for vê-las ──
+    function fotoSlide(src, alt, primeira) {
+      var img = el('img', {alt: alt, decoding:'async', width:'1200', height:'1200'});
+      if (primeira) { img.setAttribute('loading', 'lazy'); img.src = src; }
+      else img.setAttribute('data-src', src);
+      return img;
+    }
+    function baixarFoto(track, idx) {
+      var n = track.children.length;
+      var img = track.children[(idx + n) % n].querySelector('img[data-src]');
+      if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+    }
+
     // ── Helper: criar carrossel ou imagem simples ──
     function buildImgArea(photos, altText, catName) {
       var imgDiv = el('div', {className:'product-img'});
@@ -381,7 +394,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
 
       photos.forEach(function(src, si) {
         var slide = el('div', {className:'var-slide' + (si === 0 ? ' active' : '')});
-        var slideImg = el('img', {src: src, alt: (altText || '') + ' — foto ' + (si+1), loading:'lazy', decoding:'async', width:'1200', height:'1200'});
+        var slideImg = fotoSlide(src, (altText || '') + ' — foto ' + (si+1), si === 0);
         slideImg.addEventListener('click', function(){ lightboxOpen(photos, currentIdx, altText, catName); });
         slide.appendChild(slideImg);
         track.appendChild(slide);
@@ -404,6 +417,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
         if (idx < 0) idx = photos.length - 1;
         if (idx >= photos.length) idx = 0;
         currentIdx = idx;
+        baixarFoto(track, idx); baixarFoto(track, idx + 1); baixarFoto(track, idx - 1);
         track.querySelectorAll('.var-slide').forEach(function(s, si) { s.classList.toggle('active', si === idx); });
         dotsWrap.querySelectorAll('.var-dot').forEach(function(d, di) { d.classList.toggle('active', di === idx); });
       }
@@ -414,6 +428,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
       });
       prevBtn.addEventListener('click', function() { goTo(currentIdx - 1); });
       nextBtn.addEventListener('click', function() { goTo(currentIdx + 1); });
+      imgDiv.addEventListener('mouseenter', function() { baixarFoto(track, currentIdx + 1); baixarFoto(track, currentIdx - 1); });
 
       // Touch swipe
       var touchStartX = 0;
@@ -494,7 +509,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
       variants.forEach(function(v, vi) {
         var slide = el('div', {className:'var-slide' + (vi === 0 ? ' active' : '')});
         if (v.foto_url) {
-          var vImg = el('img', {src: v.foto_url, alt: v.nome || '', loading:'lazy', decoding:'async', width:'1200', height:'1200'});
+          var vImg = fotoSlide(v.foto_url, v.nome || '', vi === 0);
           vImg.addEventListener('click', function(){
             var idx = _varFotos.indexOf(v.foto_url);
             lightboxOpen(_varFotos, idx < 0 ? 0 : idx, v.nome || '', catName);
@@ -589,6 +604,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
         if (idx >= variants.length) idx = 0;
         currentIdx = idx;
         var v = variants[idx];
+        baixarFoto(track, idx); baixarFoto(track, idx + 1); baixarFoto(track, idx - 1);
 
         // Atualizar slides
         track.querySelectorAll('.var-slide').forEach(function(s, si) {
@@ -644,6 +660,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
       if (variants.length > 1) {
         imgDiv.querySelector('.var-arrow--prev').addEventListener('click', function() { goTo(currentIdx - 1); });
         imgDiv.querySelector('.var-arrow--next').addEventListener('click', function() { goTo(currentIdx + 1); });
+        article.addEventListener('mouseenter', function() { baixarFoto(track, currentIdx + 1); baixarFoto(track, currentIdx - 1); });
       }
 
       // Touch swipe no carrossel
@@ -784,7 +801,8 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
       }
       // sob consulta ou sem preço => null (vai pro fim)
       if (!p.preco || p.preco_tipo === "consulta") return null;
-      var v = parseFloat(String(p.preco).replace(/\./g, '').replace(',', '.'));
+      // em promoção, vale o preço que o cliente paga
+      var v = parseFloat(String(p.promo && p.promo_preco ? p.promo_preco : p.preco).replace(/\./g, '').replace(',', '.'));
       return isNaN(v) ? null : v;
     }
 

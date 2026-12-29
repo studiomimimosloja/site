@@ -292,7 +292,7 @@ ${jsonSeguro(trilhaLd)}
 
 <header class="pp-header">
   <a href="/" class="logo-wrap" aria-label="Studio MiMimos — página inicial">
-    <img src="/assets/img/marca/logo-horizontal.png" alt="Studio MiMimos" width="481" height="160" class="pp-logo">
+    <img src="/assets/img/marca/logo-horizontal.webp" alt="Studio MiMimos" width="481" height="160" class="pp-logo">
   </a>
   <nav class="pp-nav" aria-label="Menu">
     <a href="/#catalogo">Catálogo</a>
