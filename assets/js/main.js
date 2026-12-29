@@ -247,20 +247,20 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
       if (typeof pf === "string") { try { pf = JSON.parse(pf); } catch(e) { pf = null; } }
       if (pf && pf.ativo && ((pf.faixas && pf.faixas.length) || pf.pedido_minimo)) {
         if (pf.pedido_minimo) {
-          priceDiv.appendChild(el('small', {textContent:'Pedido mínimo: ' + pf.pedido_minimo + ' un', style:'display:block;color:var(--soft);font-size:.72rem;margin-bottom:4px'}));
+          priceDiv.appendChild(el('small', {textContent:'Pedido mínimo: ' + pf.pedido_minimo + ' un', style:'display:block;color:var(--soft);font-size:.81rem;margin-bottom:4px'}));
         }
         var tabela = el('div', {style:'display:flex;flex-direction:column;gap:2px'});
         (pf.faixas || []).forEach(function(f, i) {
           var ant = i === 0 ? (pf.pedido_minimo || 1) : (pf.faixas[i-1].ate + 1);
           var rotulo = (i === 0 && pf.pedido_minimo) ? ('a partir de ' + pf.pedido_minimo + ' un')
                       : ('até ' + f.ate + ' un');
-          var linha = el('div', {style:'display:flex;justify-content:space-between;gap:10px;font-size:.82rem'});
+          var linha = el('div', {style:'display:flex;justify-content:space-between;gap:10px;font-size:.92rem'});
           linha.appendChild(el('span', {textContent: rotulo, style:'color:var(--soft)'}));
           linha.appendChild(el('strong', {textContent: 'R$ ' + f.preco}));
           tabela.appendChild(linha);
         });
         if (pf.acima_sob_consulta) {
-          var linhaSc = el('div', {style:'display:flex;justify-content:space-between;gap:10px;font-size:.82rem'});
+          var linhaSc = el('div', {style:'display:flex;justify-content:space-between;gap:10px;font-size:.92rem'});
           var ultima = (pf.faixas && pf.faixas.length) ? ('acima de ' + pf.faixas[pf.faixas.length-1].ate + ' un') : 'acima';
           linhaSc.appendChild(el('span', {textContent: ultima, style:'color:var(--soft)'}));
           linhaSc.appendChild(el('strong', {textContent: 'Sob consulta'}));
@@ -273,7 +273,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
       // Preço único (comportamento original)
       if (p.preco && p.preco_tipo !== "consulta") {
         if (p.promo && p.promo_preco) {
-          priceDiv.appendChild(el('del', {textContent:'R$ ' + p.preco, style:'font-size:.8rem;color:var(--soft)'}));
+          priceDiv.appendChild(el('del', {textContent:'R$ ' + p.preco, style:'font-size:.9rem;color:var(--soft)'}));
           priceDiv.appendChild(document.createElement('br'));
         }
         if (p.preco_tipo === "partir") priceDiv.appendChild(el('small', {textContent:'a partir de'}));
@@ -991,7 +991,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
         sec.classList.remove('has-subcats');
         if (!prods || !prods.length) {
           sec.appendChild(el('div', {className:'cat-empty', textContent:'Em breve novos produtos nesta categoria.'}));
-          sec.querySelector('.cat-empty').style.cssText = 'text-align:center;padding:40px;color:#999;font-size:.9rem';
+          sec.querySelector('.cat-empty').style.cssText = 'text-align:center;padding:40px;color:#999;font-size:1.01rem';
           return;
         }
 
@@ -1226,7 +1226,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
       if (!data || !data.length) {
         var emptyMsg = document.createElement('div');
         emptyMsg.textContent = 'Depoimentos em breve.';
-        emptyMsg.style.cssText = 'text-align:center;padding:40px;color:var(--mid);font-size:.9rem;grid-column:1/-1';
+        emptyMsg.style.cssText = 'text-align:center;padding:40px;color:var(--mid);font-size:1.01rem;grid-column:1/-1';
         grid.appendChild(emptyMsg);
         return;
       }

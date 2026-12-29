@@ -21,7 +21,7 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://studiomimimos.com.br';
 const WPP = '5585997327204';
 const HOJE = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Fortaleza' }); // AAAA-MM-DD
-const VERSAO = HOJE.replace(/-/g, '');
+const VERSAO = HOJE.replace(/-/g, '') + 'b';
 // Mesma política de segurança (CSP) das outras páginas públicas (index.html e 404.html)
 const CSP = "default-src 'self'; script-src 'self' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://grmulciyoytzqlrdqmcg.supabase.co https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://grmulciyoytzqlrdqmcg.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
 
@@ -275,8 +275,8 @@ function paginaHtml(g, relacionados, badges) {
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=${VERSAO}">
   <link rel="stylesheet" href="/assets/css/variations.css?v=${VERSAO}">
   <link rel="stylesheet" href="/assets/css/produto.css?v=${VERSAO}">
   <link rel="stylesheet" href="/assets/css/cookies.css?v=${VERSAO}">
@@ -455,7 +455,7 @@ async function main() {
     ].slice(0, 4);
 
     const html = paginaHtml(g, relacionados, badges);
-    const hash = createHash('sha1').update(html.replace(/\?v=\d+/g, '')).digest('hex').slice(0, 12);
+    const hash = createHash('sha1').update(html.replace(/\?v=\w+/g, '')).digest('hex').slice(0, 12);
     const anterior = estado[g.slug];
     const lastmod = anterior && anterior.hash === hash ? anterior.lastmod : HOJE;
     if (!anterior) criadas++; else if (anterior.hash !== hash) alteradas++;

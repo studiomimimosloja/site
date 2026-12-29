@@ -5,8 +5,8 @@
   --teal:var(--brand-primary); --teal-d:var(--brand-primary);
   --dark:var(--brand-primary); --mid:#6E5866; --bg:#FAF7F5;
   --green:#25D366; --green-d:#1da851;
-  --font-heading:'Nunito Sans',system-ui,sans-serif;
-  --font-body:'Manrope',system-ui,sans-serif;
+  --font-heading:'Jost',system-ui,sans-serif;
+  --font-body:'Jost',system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -21,12 +21,12 @@ body{
 .erro-logo{display:inline-block; margin-bottom:18px}
 .erro-logo img{height:120px; width:auto}
 .erro-kicker{
-  font-family:var(--font-heading); font-size:.8rem; font-weight:800;
+  font-family:var(--font-heading); font-size:.9rem; font-weight:500;
   letter-spacing:.14em; text-transform:uppercase;
   color:var(--brand-primary); margin-bottom:10px;
 }
 h1{
-  font-family:var(--font-heading); font-weight:800;
+  font-family:var(--font-heading); font-weight:600;
   font-size:clamp(1.7rem, 5vw, 2.4rem); line-height:1.2; margin-bottom:16px;
 }
 .erro-texto{font-size:1.02rem; line-height:1.6; color:var(--mid); margin-bottom:30px}
@@ -34,7 +34,7 @@ h1{
 .erro-btn{
   display:inline-flex; align-items:center; gap:9px;
   padding:14px 26px; border-radius:999px; text-decoration:none;
-  font-weight:700; font-size:.98rem; transition:transform .15s ease, box-shadow .15s ease;
+  font-weight:600; font-size:1.05rem; transition:transform .15s ease, box-shadow .15s ease;
 }
 .erro-btn:hover{transform:translateY(-2px)}
 .erro-btn svg{width:18px; height:18px}
@@ -44,7 +44,7 @@ h1{
 .erro-btn--wpp:hover{background:var(--green-d)}
 .erro-btn:focus-visible{outline:2px solid var(--dark); outline-offset:3px}
 .erro-assinatura{
-  margin-top:34px; font-family:var(--font-heading); font-weight:700;
+  margin-top:34px; font-family:var(--font-heading); font-weight:500;
   font-size:1.05rem; color:var(--brand-primary);
 }
 @media (max-width:480px){
