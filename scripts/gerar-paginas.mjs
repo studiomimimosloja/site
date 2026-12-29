@@ -378,6 +378,12 @@ function atualizarFaqHome() {
 }
 
 // ── principal ─────────────────────────────────────────────
+// Temporada de Natal: 1º de outubro a 25 de dezembro (mesmas datas de assets/js/sazonal.js).
+// Fora dela, os produtos de Natal ficam sem página.
+const TEMPORADA_NATAL = HOJE.slice(5) >= '10-01' && HOJE.slice(5) <= '12-25';
+const ehNatal = c => String(c || '').trim().toLowerCase() === 'natal';
+const produtoDeNatal = p => [p, ...lista(p.categorias_extras)].some(x => x && (ehNatal(x.categoria) || ehNatal(x.subcategoria)));
+
 async function main() {
   const [produtos, categorias, badgesArr] = await Promise.all([
     buscar('produtos?select=*&status=eq.Ativo&order=ordem.asc,created_at.desc'),
@@ -391,6 +397,7 @@ async function main() {
   const grupos = [], porGrupo = {};
   for (const p of produtos) {
     if (!catsAtivas.has(p.categoria)) continue; // categoria desativada: não aparece no site
+    if (!TEMPORADA_NATAL && produtoDeNatal(p)) continue; // fora da temporada
     if (p.grupo) {
       if (!porGrupo[p.grupo]) { porGrupo[p.grupo] = { variantes: [] }; grupos.push(porGrupo[p.grupo]); }
       porGrupo[p.grupo].variantes.push(p);

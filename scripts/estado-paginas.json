@@ -28,139 +28,13 @@
     "lastmod": "2026-12-15",
     "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1794423454811_xoks.webp"
   },
-  "tigela-gingerbread": {
-    "nome": "Tigela - Gingerbread",
-    "ids": [
-      66
-    ],
-    "hash": "922339fd94b1",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1793716041371_2h5q.webp"
-  },
-  "porta-retrato-arvore-de-natal": {
-    "nome": "Porta Retrato - Arvore de Natal",
-    "ids": [
-      65
-    ],
-    "hash": "d4b4497bb34f",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1793360958162_5189.webp"
-  },
-  "letreiro-feliz-natal": {
-    "nome": "Letreiro - Feliz Natal",
-    "ids": [
-      64
-    ],
-    "hash": "bc8175205123",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1793359460599_hh69.webp"
-  },
-  "castical-vila-de-inverno": {
-    "nome": "Castiçal - Vila de Inverno",
-    "ids": [
-      63
-    ],
-    "hash": "74449966c039",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1792882284405_1vbu.webp"
-  },
-  "globo-de-neve-cidade-natalina": {
-    "nome": "Globo de Neve - Cidade Natalina",
-    "ids": [
-      62
-    ],
-    "hash": "9cb4658f3fa8",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1792869822793_m9d4.webp"
-  },
-  "caixinha-chamine-do-papai-noel": {
-    "nome": "Caixinha - Chaminé do Papai Noel",
-    "ids": [
-      61
-    ],
-    "hash": "15f7b071d8ea",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1792861583559_t40y.webp"
-  },
-  "decoracao-natalina-com-nome": {
-    "nome": "Decoração Natalina - com Nome",
-    "ids": [
-      60
-    ],
-    "hash": "7584dc6cbca1",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1792589330813_q3lm.webp"
-  },
-  "arco-decorativo-presepio-iluminado": {
-    "nome": "Arco decorativo - Presépio iluminado",
-    "ids": [
-      59
-    ],
-    "hash": "a6ca9dec2372",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/otm_1792588595281_3ke7.webp"
-  },
-  "porta-vela-vila-de-natal": {
-    "nome": "Porta Vela - Vila de Natal",
-    "ids": [
-      58
-    ],
-    "hash": "df687bceb4ec",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/otm_1792588595942_6oei.webp"
-  },
-  "tigela-papai-noel": {
-    "nome": "Tigela - Papai Noel",
-    "ids": [
-      57
-    ],
-    "hash": "29f7cb6a5f47",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/otm_1792588596570_jzn3.webp"
-  },
-  "porta-retrato-hohoho": {
-    "nome": "Porta Retrato - HoHoho",
-    "ids": [
-      56
-    ],
-    "hash": "76508aea01bc",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/otm_1792588597133_i4kc.webp"
-  },
-  "ornamento-de-boneco-de-neve-com-foto": {
-    "nome": "Ornamento de Boneco de Neve - com Foto",
-    "ids": [
-      55
-    ],
-    "hash": "bd26eba75185",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/otm_1792588597746_3izc.webp"
-  },
-  "ornamento-de-cervo-com-foto": {
-    "nome": "Ornamento de Cervo - com Foto",
-    "ids": [
-      54
-    ],
-    "hash": "4349eedb187b",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/otm_1792588598341_ujm8.webp"
-  },
-  "canecas-natalinas": {
-    "nome": "Canecas Natalinas",
-    "ids": [
-      53
-    ],
-    "hash": "eab8096deb91",
-    "lastmod": "2026-12-15",
-    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/otm_1792588599171_dp4v.webp"
-  },
   "porta-retrato-de-gravidez": {
     "nome": "Porta Retrato de Gravidez",
     "ids": [
       52
     ],
-    "hash": "50c78faff846",
-    "lastmod": "2026-12-15",
+    "hash": "94da6ca23aa0",
+    "lastmod": "2026-12-28",
     "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/otm_1792588600029_rwel.webp"
   },
   "porta-retrato-love": {
@@ -168,8 +42,8 @@
     "ids": [
       51
     ],
-    "hash": "48c4b74be12b",
-    "lastmod": "2026-12-15",
+    "hash": "1d93014bb8ed",
+    "lastmod": "2026-12-28",
     "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/otm_1792588600684_wvao.webp"
   },
   "placa-de-nascimento": {
@@ -177,8 +51,8 @@
     "ids": [
       50
     ],
-    "hash": "0f2465b2675c",
-    "lastmod": "2026-12-15",
+    "hash": "b20ea14e37c3",
+    "lastmod": "2026-12-28",
     "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/otm_1792588601369_vios.webp"
   },
   "caixa-triangulove": {
@@ -227,8 +101,8 @@
     "ids": [
       38
     ],
-    "hash": "7053c32841b3",
-    "lastmod": "2026-12-15",
+    "hash": "e342883b603c",
+    "lastmod": "2026-12-28",
     "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/otm_1792588604688_287u.webp"
   },
   "porta-terco-sagrada-familia": {
@@ -236,8 +110,8 @@
     "ids": [
       37
     ],
-    "hash": "80b60b211542",
-    "lastmod": "2026-12-15",
+    "hash": "57980ed4338f",
+    "lastmod": "2026-12-28",
     "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/otm_1792588605164_vx3s.webp"
   },
   "centro-de-mesa": {

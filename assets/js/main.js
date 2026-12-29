@@ -717,9 +717,16 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
         var badgesData = Array.isArray(results[0]) ? results[0] : [];
         var produtosData = Array.isArray(results[1]) ? results[1] : [];
         var depsData = Array.isArray(results[2]) ? results[2] : [];
+        var categoriasData = Array.isArray(results[3]) ? results[3] : null;
+
+        // Fora da temporada (sazonal.js), os itens de Natal somem do site inteiro
+        if (!window.TEMPORADA_NATAL) {
+          produtosData = produtosData.filter(function(p) { return !produtoDeNatal(p); });
+          if (categoriasData) categoriasData = categoriasData.filter(function(c) { return !ehNatal(c.nome); });
+        }
 
         // Monta abas, seções, cards e rodapé a partir das categorias do admin
-        montarCategorias(Array.isArray(results[3]) ? results[3] : null);
+        montarCategorias(categoriasData);
 
         // guarda os produtos para reordenar quando o cliente trocar a ordenação
         window._catalogoProdutos = produtosData;
@@ -1113,20 +1120,20 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
 
     // ── Vitrine de Natal (temporária) ──
     // Pega os produtos da categoria "Natal" do admin e mostra numa vitrine no topo.
-    // Só aparece de outubro a dezembro e se houver produto; fora disso fica escondida.
+    // Só aparece na temporada (sazonal.js) e se houver produto; fora disso fica escondida.
+    function ehNatal(c) { return String(c || '').trim().toLowerCase() === 'natal'; }
+    function produtoDeNatal(p) {
+      if (ehNatal(p.categoria) || ehNatal(p.subcategoria)) return true;
+      var extras = p.categorias_extras;
+      if (typeof extras === 'string') { try { extras = JSON.parse(extras); } catch(e) { extras = []; } }
+      return (Array.isArray(extras) ? extras : []).some(function(x) { return x && (ehNatal(x.categoria) || ehNatal(x.subcategoria)); });
+    }
     function renderNatal(data) {
       var sec = document.getElementById('natal');
       var grid = document.getElementById('natal-grid');
       if (!sec || !grid) return;
-      var mes = new Date().getMonth() + 1;
-      var ehNatal = function(c) { return String(c || '').trim().toLowerCase() === 'natal'; };
-      var prods = (data || []).filter(function(p) {
-        if (ehNatal(p.categoria) || ehNatal(p.subcategoria)) return true;
-        var extras = p.categorias_extras;
-        if (typeof extras === 'string') { try { extras = JSON.parse(extras); } catch(e) { extras = []; } }
-        return (Array.isArray(extras) ? extras : []).some(function(x) { return x && (ehNatal(x.categoria) || ehNatal(x.subcategoria)); });
-      }).map(function(p) { return Object.assign({}, p, { _subs: [] }); });
-      if (mes < 10 || !prods.length) { sec.style.display = 'none'; return; }
+      var prods = (data || []).filter(produtoDeNatal).map(function(p) { return Object.assign({}, p, { _subs: [] }); });
+      if (!window.TEMPORADA_NATAL || !prods.length) { sec.style.display = 'none'; return; }
 
       while (grid.firstChild) grid.removeChild(grid.firstChild);
       groupProducts(prods).forEach(function(item, i) {

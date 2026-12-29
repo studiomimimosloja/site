@@ -9,6 +9,10 @@ As páginas **não se atualizam sozinhas**. Depois de criar, editar, ocultar ou 
 
 Se esquecer, nada quebra: o produto continua aparecendo na página inicial. Só a página própria dele fica desatualizada (ou ainda não existe) até a próxima atualização.
 
+## Produtos de Natal
+
+Tudo que está na categoria "Natal" aparece no site só de **1º de outubro a 25 de dezembro**, sem precisar mexer no painel. As páginas próprias desses produtos só voltam quando o programa roda de novo: em outubro, peça **"atualiza as páginas dos produtos"**.
+
 ## O que o programa faz
 
 Comando, rodado na pasta do site: `node scripts/gerar-paginas.mjs`
