@@ -911,6 +911,7 @@
 
 @media (max-width: 480px) {
   .product-img { aspect-ratio: 4 / 3; }
+  .var-carousel-track { aspect-ratio: 4 / 3; } /* a foto acompanha a moldura, sem cortar a peça embaixo */
   .cat-tab { padding: 8px 15px; font-size: .9rem; }
   .product-foot::before { left: -17px; }
   .product-foot::after  { right: -17px; }
