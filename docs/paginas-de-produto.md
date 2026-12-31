@@ -18,7 +18,7 @@ Tudo que está na categoria "Natal" aparece no site só de **1º de outubro a 25
 Comando, rodado na pasta do site: `node scripts/gerar-paginas.mjs`
 
 1. Lê os produtos ativos do painel (só leitura, com a chave pública).
-2. Cria ou atualiza `produto/<endereço>/index.html` e a foto do link no WhatsApp (`og.jpg`, precisa do ffmpeg).
+2. Cria ou atualiza `produto/<endereço>/index.html` e a foto do link no WhatsApp (`link-….jpg`, precisa do ffmpeg). Nas fotos com o fundo padrão, a peça é aproximada e o fundo é estendido dos lados; nas outras, a foto inteira fica sobre ela mesma desfocada. O nome muda junto com a foto, para o WhatsApp não ficar com a antiga.
    Também cria uma versão menor de cada foto em `assets/img/cards/`, usada nos cards da home e no "Veja também". Foto nova sem versão menor aparece normal, com a original do painel.
 3. Apaga as páginas de produtos que saíram do site.
 4. Atualiza o `sitemap.xml`, o `produto/paginas.json` (usado pela home para os links "Ver detalhes") e o bloco de perguntas frequentes (FAQPage) no `index.html`.

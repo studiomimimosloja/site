@@ -1,7 +1,7 @@
 // ══ GERADOR DAS PÁGINAS DE PRODUTO ═══════════════════════════════
 // Lê os produtos ativos do painel (Supabase) e gera:
 //   produto/<endereco>/index.html   uma página por produto (variações juntas)
-//   produto/<endereco>/og.jpg       foto para o link no WhatsApp (precisa do ffmpeg)
+//   produto/<endereco>/link-*.jpg   foto para o link no WhatsApp (precisa do ffmpeg)
 //   produto/paginas.json            id do produto -> endereço, e a lista de fotos menores (usado pela home)
 //   assets/img/cards/               fotos menores para os cards do catálogo (precisa do ffmpeg)
 //   sitemap.xml                     home + todas as páginas de produto
@@ -173,10 +173,64 @@ function linkWpp(v, url) {
 function temFfmpeg() {
   return spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0;
 }
-function gerarOg(fonte, destino) {
-  const filtro = '[0]scale=1200:1200:force_original_aspect_ratio=increase,crop=1200:630,boxblur=24:2,eq=brightness=0.05:saturation=0.8[bg];' +
+// O nome do arquivo muda quando a foto (ou este modelo) muda: assim o WhatsApp não fica com a imagem antiga.
+const MODELO_OG = '2';
+const nomeOg = fonte => `link-${createHash('sha1').update(MODELO_OG + fonte).digest('hex').slice(0, 8)}.jpg`;
+const ARQ_OG = /^(og|link-[0-9a-f]{8})\.jpg$/;
+
+// Pixels da foto em 450x600, para comparar com o fundo padrão vazio (scripts/fundo-padrao.webp)
+function pixels(entrada) {
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', 'pipe:0', '-vf', 'scale=450:600:flags=lanczos', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', 'pipe:1'],
+    { input: entrada, maxBuffer: 5e6 });
+  return r.status === 0 && r.stdout.length === 450 * 600 * 3 ? r.stdout : null;
+}
+let fundoPadrao;
+// Onde está a peça na foto (0 a 1). null = a foto não usa o fundo padrão.
+function acharPeca(foto) {
+  fundoPadrao ??= pixels(readFileSync(join(RAIZ, 'scripts/fundo-padrao.webp')));
+  const px = pixels(foto);
+  if (!px || !fundoPadrao) return null;
+  const L = 450, A = 600, dif = new Uint8Array(L * A), borda = [];
+  for (let i = 0; i < dif.length; i++) {
+    dif[i] = Math.max(...[0, 1, 2].map(c => Math.abs(px[i * 3 + c] - fundoPadrao[i * 3 + c])));
+    if (i % L < 8 || i % L >= L - 8 || i < 8 * L) borda.push(dif[i]);
+  }
+  if (borda.sort((a, b) => a - b)[borda.length >> 1] > 8) return null;
+  const caixa = limite => {
+    const col = new Array(L).fill(0), lin = new Array(A).fill(0);
+    dif.forEach((d, i) => { if (d > limite) { col[i % L]++; lin[Math.floor(i / L)]++; } });
+    const x = col.flatMap((n, i) => n >= 3 ? [i] : []), y = lin.flatMap((n, i) => n >= 3 ? [i] : []);
+    return x.length && y.length ? { x0: x[0], x1: x.at(-1) + 1, y0: y[0], y1: y.at(-1) + 1 } : null;
+  };
+  const tudo = caixa(10), peca = caixa(16), forte = caixa(28); // da sombra mais leve até só a peça
+  if (!forte || tudo.y0 < 5 || peca.y1 > A - 5) return null;
+  return { x0: peca.x0 / L, x1: Math.min(L, forte.x1 + 3) / L, y0: tudo.y0 / A, y1: peca.y1 / A, sombra: tudo.x1 / L };
+}
+function filtroOg(foto) {
+  const p = acharPeca(foto);
+  // Outro fundo (ex.: fotos de Natal): foto inteira sobre ela mesma desfocada
+  if (!p) return '[0]scale=1200:1200:force_original_aspect_ratio=increase,crop=1200:630,boxblur=24:2,eq=brightness=0.05:saturation=0.8[bg];' +
     '[0]scale=-2:570[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,format=yuvj420p';
-  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', fonte, '-filter_complex', filtro, '-frames:v', '1', '-q:v', '4', destino], { encoding: 'utf8' });
+  // Fundo padrão: peça grande e inteira, também no quadrado central (630x630) da miniatura do WhatsApp.
+  // Só a parede e a mesa dos lados são esticadas; a faixa da peça mantém a proporção.
+  const L = 900, A = 1200;
+  const x0 = p.x0 * L, x1 = p.x1 * L, y0 = p.y0 * A, y1 = p.y1 * A;
+  const esc = Math.min(560 / (y1 - y0), 580 / (x1 - x0));
+  const alt = Math.round(630 / esc), topo = Math.round(Math.min(A - alt, Math.max(0, (y0 + y1) / 2 - alt / 2)));
+  const corteE = Math.max(2, Math.floor(x0 - 12));
+  const corteD = Math.min(L - 2, Math.ceil(Math.max(x1 + 4, Math.min(p.sombra * L, L - 90))));
+  const meio = Math.round((corteD - corteE) * esc);
+  const esq = Math.round(600 - ((x0 + x1) / 2 - corteE) * esc), dir = 1200 - esq - meio;
+  const faixa = (x, w, larg, nome) => `[0]scale=${L}:${A},crop=${w}:${alt}:${x}:${topo},scale=${larg}:630:flags=lanczos,setsar=1[${nome}]`;
+  return [faixa(0, corteE, esq, 'e'), faixa(corteE, corteD - corteE, meio, 'm'), faixa(corteD, L - corteD, dir, 'd'),
+    '[e][m][d]hstack=3,format=yuvj420p'].join(';');
+}
+async function gerarOg(fonte, destino) {
+  const resp = await fetch(fonte).catch(() => null);
+  if (!resp?.ok) return false;
+  const foto = Buffer.from(await resp.arrayBuffer());
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', 'pipe:0', '-filter_complex', filtroOg(foto), '-frames:v', '1', '-q:v', '3', destino], { input: foto, encoding: 'utf8' });
+  if (r.status !== 0) rmSync(destino, { force: true });
   return r.status === 0;
 }
 
@@ -188,7 +242,7 @@ function paginaHtml(g, relacionados, badges) {
   const tituloBase = `${g.nome} | Studio MiMimos Fortaleza`;
   const titulo = tituloBase.length <= 60 ? tituloBase : `${g.nome} | Studio MiMimos`;
   const desc = cortar(textoPuro(v0.descricao) || `${g.nome} personalizado sob encomenda no Studio MiMimos, em Fortaleza. Peça seu orçamento pelo WhatsApp.`, 155);
-  const ogImg = g.og ? `${url}og.jpg` : `${SITE}/assets/img/og-image.jpg`;
+  const ogImg = g.og ? `${url}${g.og}` : `${SITE}/assets/img/og-image.jpg`;
   const todasFotos = [...new Set(g.variantes.flatMap(fotos))];
   const multi = g.variantes.length > 1;
 
@@ -466,14 +520,16 @@ async function main() {
 
     // Foto do link no WhatsApp: refaz só se a foto principal mudou
     const fonteOg = fotos(g.variantes[0])[0] || null;
-    const ogArq = join(dir, 'og.jpg');
-    g.og = false;
-    if (fonteOg && estado[g.slug]?.ogFonte === fonteOg && existsSync(ogArq)) {
-      g.og = true; // foto principal não mudou: a imagem já existe
+    const ogNome = fonteOg && nomeOg(fonteOg);
+    g.og = null;
+    if (fonteOg && existsSync(join(dir, ogNome))) {
+      g.og = ogNome; // foto principal não mudou: a imagem já existe
     } else if (fonteOg && ffmpeg) {
-      g.og = gerarOg(fonteOg, ogArq);
+      g.og = await gerarOg(fonteOg, join(dir, ogNome)) ? ogNome : null;
       if (!g.og) console.warn(`! Não consegui gerar a imagem de ${g.nome}`);
     }
+
+    if (g.og) for (const f of readdirSync(dir)) if (ARQ_OG.test(f) && f !== g.og) rmSync(join(dir, f)); // imagens de link antigas
 
     // "Veja também": mesma subcategoria primeiro, depois mesma categoria
     const mesmaCat = grupos.filter(o => o !== g && o.categoria === g.categoria);
