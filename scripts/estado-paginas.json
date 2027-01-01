@@ -243,5 +243,77 @@
     "hash": "50830eb2d799",
     "lastmod": "2026-12-31",
     "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1798729035971_ufcg.webp"
+  },
+  "kit-3d-volta-as-aulas": {
+    "nome": "Kit 3D Volta às Aulas",
+    "ids": [
+      75
+    ],
+    "hash": "9461c4f2a896",
+    "lastmod": "2027-01-01",
+    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1798831708930_wt3c.webp"
+  },
+  "kit-de-etiquetas": {
+    "nome": "Kit de Etiquetas",
+    "ids": [
+      76,
+      77,
+      78,
+      79,
+      80,
+      81
+    ],
+    "hash": "d73734d644ac",
+    "lastmod": "2027-01-01",
+    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1798831709930_hx4n.webp"
+  },
+  "etiqueta-personalizada": {
+    "nome": "Etiqueta Personalizada",
+    "ids": [
+      82,
+      83,
+      84,
+      85,
+      86
+    ],
+    "hash": "217d078a3d3e",
+    "lastmod": "2027-01-01",
+    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1798831714676_emyd.webp"
+  },
+  "etiqueta-de-lapis-51-un": {
+    "nome": "Etiqueta de Lápis · 51 un",
+    "ids": [
+      87
+    ],
+    "hash": "515764f59911",
+    "lastmod": "2027-01-01",
+    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1798831717387_2zko.webp"
+  },
+  "etiqueta-de-caderno-8-un": {
+    "nome": "Etiqueta de Caderno · 8 un",
+    "ids": [
+      88
+    ],
+    "hash": "95fa2bddd34f",
+    "lastmod": "2027-01-01",
+    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1798831717921_yszo.webp"
+  },
+  "cartela-de-adesivos": {
+    "nome": "Cartela de Adesivos",
+    "ids": [
+      89
+    ],
+    "hash": "42c08406222e",
+    "lastmod": "2027-01-01",
+    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1798831718441_34o0.webp"
+  },
+  "marcador-de-pagina": {
+    "nome": "Marcador de Página",
+    "ids": [
+      90
+    ],
+    "hash": "2f1d87b2ec0b",
+    "lastmod": "2027-01-01",
+    "ogFonte": "https://grmulciyoytzqlrdqmcg.supabase.co/storage/v1/object/public/produtos/prod_1798831719060_smbj.webp"
   }
 }
