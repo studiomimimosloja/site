@@ -769,6 +769,7 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
         renderCatalog(ordenarProdutos(produtosData, window._ordemCatalogo || 'tradicional'));
         renderHeroCarousel(produtosData);
         renderNatal(produtosData);
+        renderVolta(produtosData);
         abrirCategoriaDaUrl();
 
         // Renderizar destaques
@@ -1176,6 +1177,32 @@ document.querySelectorAll('.faq-q').forEach(function(btn) {
       btn.onclick = function() {
         var tab = document.querySelector('[aria-controls="' + CAT_IDS[nomeCat] + '"]');
         if (tab) showCat(CAT_IDS[nomeCat], tab);
+        var cat = document.getElementById('catalogo');
+        if (cat) cat.scrollIntoView({ behavior: 'smooth' });
+      };
+    }
+
+    // ── Vitrine de Volta às Aulas (temporária) ──
+    // Mostra os 4 primeiros produtos da categoria; some se ela for ocultada no painel.
+    function renderVolta(data) {
+      var CAT = 'Volta às Aulas';
+      var sec = document.getElementById('volta-as-aulas');
+      var grid = document.getElementById('volta-grid');
+      if (!sec || !grid) return;
+      var prods = (data || []).filter(function(p) { return p.categoria === CAT; })
+        .map(function(p) { return Object.assign({}, p, { _subs: [] }); });
+      if (!CAT_IDS[CAT] || !prods.length) { sec.style.display = 'none'; return; }
+
+      while (grid.firstChild) grid.removeChild(grid.firstChild);
+      groupProducts(prods).slice(0, 4).forEach(function(item, i) {
+        if (item.type === 'group') grid.appendChild(buildGroupCard(item.variants, CAT, i));
+        else grid.appendChild(buildCard(item.product, CAT, i));
+      });
+
+      var btn = document.getElementById('volta-ver-tudo');
+      if (btn) btn.onclick = function() {
+        var tab = document.querySelector('[aria-controls="' + CAT_IDS[CAT] + '"]');
+        if (tab) showCat(CAT_IDS[CAT], tab);
         var cat = document.getElementById('catalogo');
         if (cat) cat.scrollIntoView({ behavior: 'smooth' });
       };

@@ -811,6 +811,7 @@
   overflow: hidden;
 }
 /* (sem degradê sobre a foto: a foto do produto fica como é) */
+.var-carousel-track { aspect-ratio: 4 / 3.4; } /* a foto acompanha a moldura, sem cortar a peça embaixo */
 
 /* Etiqueta de categoria como chip colorido por categoria */
 .product-cat {
@@ -1042,6 +1043,16 @@
    sazonal.js no <head>) já aparece com espaço reservado antes dos produtos chegarem. */
 .natal-vitrine{ display:none; }
 html.natal-temporada .natal-vitrine{ display:block; }
+/* Vitrine de Volta às Aulas: usa o visual da vitrine de temporada, sem os enfeites de Natal */
+.natal-vitrine.volta-vitrine{ display:block; padding-top:64px; }
+.volta-vitrine #volta-grid:empty{ min-height:520px; }
+@media (min-width:1100px){ .volta-vitrine .natal-grid{ grid-template-columns:repeat(4,1fr); gap:22px; } }
+@media (max-width:640px){
+  .natal-vitrine.volta-vitrine{ padding-top:44px; }
+  .volta-vitrine .natal-grid{ grid-template-columns:1fr; }
+  .volta-vitrine .natal-grid > :nth-child(n+3){ display:none; } /* celular: só os 2 primeiros, o resto fica no botão */
+  .volta-vitrine #volta-grid:empty{ min-height:1000px; }
+}
 html.natal-temporada #natal-grid:empty{ min-height:480px; }
 /* "feitos pra você" numa linha só no computador: a fonte provisória (antes da
    fonte do site carregar) é mais larga e quebrava em duas linhas, mexendo no topo. */
